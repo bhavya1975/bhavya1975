@@ -51,13 +51,6 @@ A full-stack web application designed for seamless cataloging and user record ma
 - **Query Optimization:** Tuned complex backend workflows and SQL logic for faster data retrieval and operations tracking.
 - **Tech Stack:** HTML, CSS, JavaScript, Node.js, Express.js, Oracle Database.
 
-### 🐍 [Snake Game](https://github.com/bhavya1975/snake-game-java)
-A desktop-based classic Snake Game developed in Java focusing on fundamental software engineering principles.
-- **Object-Oriented Architecture:** Designed using strict Object-Oriented Programming (OOPs) concepts to decouple game entities like the Snake, Food, and Game Board.
-- **State & Event Driven:** Managed dynamic layout states, coordinate-based collision detection logic, and responsive real-time keyboard event listeners.
-- **Tech Stack:** Java, Java Swing / AWT(Graphics).
----
-
 ## 🏆 Achievements & Competitive Programming
 * **Problem Solving:** Solved over 1,100+ algorithmic challenges across leading coding platforms.
 * **LeetCode:** Knight (Peak Rating: 1858)
