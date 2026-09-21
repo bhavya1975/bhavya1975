@@ -1,5 +1,6 @@
 # Hi there, I'm Bhavya Surati! 👋
 
+[![Bhavya's Portfolio](https://portfolio-lake-six-21.vercel.app/)
 ### Full-Stack Developer & Competitive Programmer
 
 Passionate about building robust web applications, data-driven backends, and optimizing system logic. I love solving complex algorithmic challenges and translating ideas into clean, efficient code.
