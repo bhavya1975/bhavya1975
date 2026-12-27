@@ -10,6 +10,7 @@ Passionate about building robust web applications, data-driven backends, and opt
 
 <p align="left">
   <img src="https://img.shields.io/badge/c-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C" />
+  <img src="https://img.shields.io/badge/go-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go" />
   <img src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54" alt="Python" />
   <img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
   <img src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E" alt="JavaScript" />
@@ -19,6 +20,8 @@ Passionate about building robust web applications, data-driven backends, and opt
   <img src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB" alt="Express.js" />
   <img src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Socket.io-black?style=for-the-badge&logo=socket.io&logoColor=white" alt="Socket.io" />
   <img src="https://img.shields.io/badge/springboot-%236DB33F.svg?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
   <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=Streamlit&logoColor=white" alt="Streamlit" />
   <img src="https://img.shields.io/badge/LangChain-1C3C3A?style=for-the-badge&logo=chainlink&logoColor=white" alt="LangChain" />
@@ -26,19 +29,30 @@ Passionate about building robust web applications, data-driven backends, and opt
   <img src="https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white" alt="Oracle" />
+  <img src="https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
   <img src="https://img.shields.io/badge/ChromaDB-FC8019?style=for-the-badge&logo=aircharts&logoColor=white" alt="ChromaDB" />
   <!-- Tools & Platforms -->
+  <img src="https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
   <img src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman" />
 </p>
+
 ## 🚀 Recent Work & Projects
 
+### ⚡ [KubeLite](https://github.com/Daredevil124/KubeLite)
+A decoupled master-worker distributed task engine and container autoscaler built with Go, Docker, and Redis.
+- **Dynamic Autoscaling & Orchestration:** Built a background Go orchestrator that polls Docker container CPU/memory (cgroup v1/v2), Redis queue depth, and RPS/TPS every 10 seconds to scale worker containers within host resource caps, using a configurable 30s scale-down cooldown (hysteresis) to prevent container flapping.
+- **Fault-Tolerant Task Recovery:** Implemented a Redis-backed worker pool (`BLPop`) with an in-place Lua script that detects dead workers and atomically rescues orphaned tasks from `processing_queue` back to `task_queue`, paired with graceful `SIGTERM` draining and lock-free atomic request counters.
+- **Real-Time Monitoring Dashboard:** Built a React + Vite dashboard polling live cluster metrics (`GET /metrics`) every 2 seconds to track CPU/memory usage, queue backlog, throughput (RPS/TPS), active worker nodes, and task dispatch controls.
+- **Tech Stack:** Go, Docker SDK, Redis (Lua), React, Vite, REST APIs.
+
 ### 🏏 [Sportify](https://github.com/bhavya1975/sportify)
-A real-time cricket match hosting and scoring platform built in a collaborative team of 4.
-- **Live Scoring & Updates:** Enabled users to host matches and update ball-by-ball actions with live-calculated statistics[cite: 1].
-- **Authentication & Integration:** Implemented JWT-based authentication for secure access controls and structured CSV data integration for scalable data viewing.
-- **Tech Stack:** MongoDB, Express.js, React, Node.js, Mongoose, JWT.
+A real-time cricket scoring and tournament management platform built in a collaborative team of 4.
+- **Real-Time Live Scoring & Undo:** Powered instant, zero-refresh ball-by-ball updates through Socket.io match rooms with a Redis adapter, enforcing cricket rules (bowler over limits, strike rotation, extras, wickets, auto-win detection) and supporting ball-level undo via embedded `ballByBall` snapshots.
+- **Performance, Security & Concurrency:** Implemented JWT authentication with host-only write guards, `bcryptjs` hashing, and login rate limiting; optimized hot paths with compound MongoDB indexes, atomic `$inc` updates, and Redis (`ioredis`) caching for dynamic tournament points tables.
+- **Tournament & Analytics Workflow:** Delivered decoupled management for teams, players, standalone matches, and multi-team tournaments with live scorecards and Recharts run-rate visualizations.
+- **Tech Stack:** MongoDB, Express.js, React (Vite), Node.js, Mongoose, Socket.io, Redis, Tailwind CSS, JWT, Recharts.
 
 ### ✉️ [Cold Email Generator](https://github.com/bhavya1975/cold-email-generation-tool)
 An AI-powered automation tool designed to optimize personalized job outreach.
